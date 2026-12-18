@@ -1,0 +1,75 @@
+/* Centraliza o formulário na tela e aplica o tema escuro do seu projeto */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+}
+
+form {
+  background-color: #1f1f1f;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título do formulário */
+form h3 {
+  display: flex;
+  color: #ffffff;
+  font-size: 1.5rem;
+  text-transform: capitalize; /* Transforma "formulario" em "Formulario" */
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Rótulos (Labels) */
+form label {
+  color: #cccccc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+}
+
+/* Campos de texto (Inputs) */
+form input {
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input::placeholder {
+  color: #666666;
+}
+
+form input:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.3);
+}
+form button{
+  color: #e50914;
+  background-color:white;
+  font-family:Arial, Helvetica, sans-serif;
+  margin: 5px;
+  padding: 10px;
+}
+
+/* Reordena visualmente para o <label> aparecer acima do <input> */
+form h3 { order: 1; }
+form label:nth-of-type(1) { order: 2; }
+form input:nth-of-type(1) { order: 3; }
+form label:nth-of-type(2) { order: 4; }
+form input:nth-of-type(2) { order: 5; }
