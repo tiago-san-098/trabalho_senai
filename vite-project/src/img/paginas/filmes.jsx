@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import batmanPoster from '../VID/The_Batman_poster.jpg';
-// Substitua pelos caminhos reais das suas imagens:
-// import batmanImg from './assets/batman.jpg';
-// import avatarImg from './assets/avatar.jpg';
+
 
 function Filmes() {
   const [pagina, setPagina] = useState('inicio');

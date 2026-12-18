@@ -1,29 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="form.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário - PIRATA FILMES</title>
+  <link rel="stylesheet" href="form.css">
 </head>
 <body>
-    <div>
-        <main>
-           <form id="meu-form">
-                <h3>Formulario</h3>
-                
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" placeholder="Digite seu Nome" required />
+  <div>
+    <main>
+      <form id="meu-form">
+        <h3>Formulario</h3>
 
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="Digite seu E-mail" required />
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu Nome" required />
 
-                <button type="submit">Enviar</button>4
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Digite seu E-mail" required />
 
-                
-            </form>
-        </main>
-    </div>
+        <button type="submit">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    const form = document.getElementById('meu-form');
+    const CHAVE_CADASTROS = 'cadastros_formulario';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!nome || !email) return;
+
+      const dados = new FormData(form);
+      const registro = {
+        nome: String(dados.get('nome') || '').trim(),
+        email: String(dados.get('email') || '').trim(),
+        criadoEm: new Date().toISOString(),
+      };
+
+      const listaAtual = JSON.parse(localStorage.getItem(CHAVE_CADASTROS) || '[]');
+      listaAtual.push(registro);
+      localStorage.setItem(CHAVE_CADASTROS, JSON.stringify(listaAtual));
+
+      // Opcional: enviar para API antes de redirecionar
+      // await fetch('/api/usuarios', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(registro),
+      // });
+
+      if (window.Swal) {
+        await Swal.fire({
+          icon: 'success',
+          title: 'Salvo!',
+          text: 'Dados salvos no navegador.',
+          timer: 1100,
+          showConfirmButton: false,
+        });
+      }
+
+      window.location.href = '/';
+    });
+  </script>
 </body>
 </html>

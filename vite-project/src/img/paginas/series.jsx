@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import twdPoster from '../VID/images (2).jpg';
+import seriePoster from '../images (2).jpg';
 
 function Series() {
   const [pagina, setPagina] = useState('inicio');
@@ -17,21 +17,17 @@ function Series() {
           {pagina === 'inicio' && (
             <div className="cont">
               <nav>
-                <button
-                  type="button"
-                  onClick={() => setPagina('The Walking Dead')}
-                  style={{ cursor: 'pointer', background: 'none', border: 'none' }}
-                >
-                  <p>The Walking Dead</p>
-                </button>
+                <div onClick={() => setPagina('THE_WALKING_DEAD')}>
+                  <img src={seriePoster} alt="The Walking Dead" />
+                  <p>THE WALKING DEAD</p>
+                </div>
               </nav>
             </div>
           )}
 
-          {pagina === 'The Walking Dead' && (
+          {pagina === 'THE_WALKING_DEAD' && (
             <section>
-              <h2>The Walking Dead</h2>
-                <img src="images(2)" alt="#" />
+              <h2>THE WALKING DEAD</h2>
               <button type="button" onClick={() => setPagina('inicio')}>
                 Voltar
               </button>
